@@ -1,0 +1,24 @@
+<div class="results-grid">
+  @for (movie of watchlist(); track movie.id) {
+    <nz-card class="movie-card" [class.watched]="movie.watched">
+      @if (movie.Poster && movie.Poster !== 'N/A') {
+        <img [src]="movie.Poster" [alt]="movie.Title" class="poster" />
+      }
+      <h3>{{ movie.Title }}</h3>
+      <p class="year">{{ movie.Year }}</p>
+      @if (movie.imdbRating && movie.imdbRating !== 'N/A') {
+        <span class="rating">⭐ {{ movie.imdbRating }}</span>
+      }
+
+      <button nz-button nzType="default" class="watched-btn" (click)="onToggleWatched(movie)">
+        {{ movie.watched ? lang.t('watched') : lang.t('markAsWatched') }}
+      </button>
+
+      <button nz-button nzType="default" nzDanger class="remove-btn" (click)="onRemove(movie.id)">
+        {{ lang.t('remove') }}
+      </button>
+    </nz-card>
+  } @empty {
+    <p class="empty-msg">{{ lang.t('emptyWatchlist') }}</p>
+  }
+</div>

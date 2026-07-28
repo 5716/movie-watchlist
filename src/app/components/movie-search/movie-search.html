@@ -1,0 +1,31 @@
+<div class="search-bar">
+  <input
+    nz-input
+    type="text"
+    [(ngModel)]="searchTerm"
+    (keyup.enter)="onSearch()"
+    [placeholder]="lang.t('searchPlaceholder')"
+  />
+  <button nz-button nzType="primary" (click)="onSearch()">
+    <span nz-icon nzType="search"></span>
+    {{ lang.t('searchButton') }}
+  </button>
+</div>
+
+<div class="results-grid">
+  @for (movie of results(); track movie.imdbID) {
+    <nz-card class="movie-card">
+      @if (movie.Poster && movie.Poster !== 'N/A') {
+        <img [src]="movie.Poster" [alt]="movie.Title" class="poster" />
+      }
+      <h3>{{ movie.Title }}</h3>
+      <p class="year">{{ movie.Year }}</p>
+      @if (movie.imdbRating && movie.imdbRating !== 'N/A') {
+        <span class="rating">⭐ {{ movie.imdbRating }}</span>
+      }
+      <button nz-button nzType="default" class="add-btn" (click)="onAddToWatchlist(movie)">
+  {{ lang.t('addToWatchlist') }}
+</button>
+    </nz-card>
+  }
+</div>
