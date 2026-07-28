@@ -1,3 +1,3 @@
 # Movie Watchlist
 
-Angular, OMDB API, JSON-server, CRUD
+Angular, NG-Zorro, OMDB API, JSON-server, CRUD
